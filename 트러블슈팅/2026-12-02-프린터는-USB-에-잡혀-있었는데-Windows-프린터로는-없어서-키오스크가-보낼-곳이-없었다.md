@@ -78,7 +78,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 
-enum PrintRoute { DriverQueue, UsbSdk }
+enum PrintRoute { DriverQueue, DirectUsb }
 
 class InstalledQueue
 {
@@ -94,9 +94,9 @@ static class PhotoPrinterRouter
     {
         var queue = queues.FirstOrDefault(q => q.Name == name);
         if (queue == null)
-            return (PrintRoute.UsbSdk, $"'{name}' 대기열이 없음 - SDK 로 USB 에 보냄");
+            return (PrintRoute.DirectUsb, $"'{name}' 대기열이 없음 - SDK 로 USB 에 보냄");
         if (!queue.Driver.Contains("Sinfonia"))
-            return (PrintRoute.UsbSdk, $"'{name}' 대기열의 드라이버가 제조사 것이 아님({queue.Driver}) - SDK 로 보냄");
+            return (PrintRoute.DirectUsb, $"'{name}' 대기열의 드라이버가 제조사 것이 아님({queue.Driver}) - SDK 로 보냄");
         return (PrintRoute.DriverQueue, $"'{name}' 대기열이 있음 - 드라이버로 보냄");
     }
 
@@ -127,7 +127,7 @@ var queues = new List<InstalledQueue> {
 
 PhotoPrinterRouter.QueueNameBefore("Sinfonia CHC-S2245", queues);        // "PDF Printer"  - 사진이 PDF 로 갈 뻔했다
 PhotoPrinterRouter.QueueNameAfter("Sinfonia CHC-S2245", queues, true);   // "Sinfonia CHC-S2245"
-PhotoPrinterRouter.RouteFor("Sinfonia CHC-S2245", queues);               // (UsbSdk, "'Sinfonia CHC-S2245' 대기열이 없음 - SDK 로 USB 에 보냄")
+PhotoPrinterRouter.RouteFor("Sinfonia CHC-S2245", queues);               // (DirectUsb, "'Sinfonia CHC-S2245' 대기열이 없음 - SDK 로 USB 에 보냄")
 ```
 
 ## 💡 배운 것
